@@ -11,6 +11,7 @@ Skills are folders of instructions, scripts, and resources that agents load dyna
 | Skill | Description | Source |
 |-------|-------------|--------|
 | [frontend-design](./frontend-design) | Production-grade frontend interfaces with distinctive aesthetics | Anthropic |
+| [dev-browser](./dev-browser) | Browser automation with persistent page state (Playwright) | SawyerHood |
 
 ## Usage
 
