@@ -1,178 +1,346 @@
 ---
 name: typography
-description: "Escolher fontes de qualidade para projetos web. Usar quando: iniciar um projeto, definir design system, ou quando perceber fonte padrão/feia. NUNCA usar fontes do sistema (Arial, Times, etc). Sempre escolher fonte adequada ao contexto do projeto."
+description: "Catálogo de fontes de qualidade para projetos web. Usar quando: iniciar um projeto, escolher fonte pra um contexto específico. Cada fonte tem uma vibe/sentimento associado. NUNCA usar fontes padrão (Arial, Times). Esta skill é um FERRAMENTAL - escolha a fonte adequada ao contexto do projeto."
 ---
 
-# Typography
+# Typography - Catálogo de Fontes
 
-Skill para escolher e aplicar fontes de qualidade em projetos web.
+Catálogo de fontes de qualidade com contexto emocional e de design para cada uma.
 
 ## Regra de Ouro
 
 **NUNCA** usar fontes padrão do sistema:
-- ❌ Arial, Helvetica
-- ❌ Times New Roman
-- ❌ Georgia (exceto se intencional)
-- ❌ Sans-serif genérico
+- ❌ Arial, Helvetica, Verdana
+- ❌ Times New Roman, Georgia
+- ❌ Sans-serif/serif genérico
 
-**SEMPRE** escolher uma fonte com personalidade adequada ao projeto.
+---
 
-## Top 15 Fontes Recomendadas
+## 📚 CATÁLOGO DE FONTES
 
-### Sans-Serif (Moderna, Clean)
+### SANS-SERIF
 
-| Fonte | Uso Ideal | Google Fonts |
-|-------|-----------|--------------|
-| **Inter** | UI, Apps, SaaS, Tech | [Link](https://fonts.google.com/specimen/Inter) |
-| **Plus Jakarta Sans** | Startups, Modern, Friendly | [Link](https://fonts.google.com/specimen/Plus+Jakarta+Sans) |
-| **DM Sans** | Clean, Geometric, Minimal | [Link](https://fonts.google.com/specimen/DM+Sans) |
-| **Outfit** | Contemporary, Versatile | [Link](https://fonts.google.com/specimen/Outfit) |
-| **Space Grotesk** | Tech, Futuristic, Bold | [Link](https://fonts.google.com/specimen/Space+Grotesk) |
-| **Bricolage Grotesque** | Quirky, Character, Unique | [Link](https://fonts.google.com/specimen/Bricolage+Grotesque) |
+---
 
-### Serif (Elegante, Editorial)
+#### Inter
+- **Vibe:** Neutra, profissional, tech
+- **Sentimento:** Confiável, moderna, eficiente
+- **Quando usar:** SaaS, dashboards, apps, interfaces, documentação técnica
+- **Marcas similares:** GitHub, Figma, Linear
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Inter)
+- **Pesos recomendados:** 400, 500, 600, 700
 
-| Fonte | Uso Ideal | Google Fonts |
-|-------|-----------|--------------|
-| **Playfair Display** | Luxury, Romance, Editorial | [Link](https://fonts.google.com/specimen/Playfair+Display) |
-| **Instrument Serif** | Modern Editorial, Sophisticated | [Link](https://fonts.google.com/specimen/Instrument+Serif) |
-| **Fraunces** | Quirky, Warm, Friendly Luxury | [Link](https://fonts.google.com/specimen/Fraunces) |
-| **Libre Baskerville** | Classic, Books, Long Text | [Link](https://fonts.google.com/specimen/Libre+Baskerville) |
-| **Source Serif Pro** | Professional, Reading | [Link](https://fonts.google.com/specimen/Source+Serif+Pro) |
+---
 
-### Display (Headlines, Impact)
+#### Plus Jakarta Sans
+- **Vibe:** Moderna, amigável, startup
+- **Sentimento:** Acessível, jovem, otimista
+- **Quando usar:** Startups, produtos consumer, landing pages friendly
+- **Marcas similares:** Notion, startups modernas
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Plus+Jakarta+Sans)
+- **Pesos recomendados:** 400, 500, 600, 700
 
-| Fonte | Uso Ideal | Google Fonts |
-|-------|-----------|--------------|
-| **Syne** | Bold, Creative, Artistic | [Link](https://fonts.google.com/specimen/Syne) |
-| **Unbounded** | Modern, Rounded, Fun | [Link](https://fonts.google.com/specimen/Unbounded) |
-| **Cabinet Grotesk** | Contemporary, Impactful | (Premium - usar Outfit) |
+---
 
-### Monospace (Code, Tech)
+#### DM Sans
+- **Vibe:** Geométrica, clean, minimal
+- **Sentimento:** Sofisticada, premium, discreta
+- **Quando usar:** Fintech, produtos premium, design minimalista
+- **Marcas similares:** Stripe (vibe similar)
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/DM+Sans)
+- **Pesos recomendados:** 400, 500, 700
 
-| Fonte | Uso Ideal | Google Fonts |
-|-------|-----------|--------------|
-| **JetBrains Mono** | Code, Dev, Terminal | [Link](https://fonts.google.com/specimen/JetBrains+Mono) |
-| **Fira Code** | Code com Ligatures | [Link](https://fonts.google.com/specimen/Fira+Code) |
+---
 
-## Contexto → Fonte
+#### Space Grotesk
+- **Vibe:** Futurista, tech, bold
+- **Sentimento:** Inovador, cutting-edge, ousado
+- **Quando usar:** Tech companies, crypto, AI, produtos futuristas
+- **Marcas similares:** Empresas de AI, Web3
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Space+Grotesk)
+- **Pesos recomendados:** 400, 500, 700
 
-| Contexto do Projeto | Fonte Principal | Fonte Secundária |
-|---------------------|-----------------|------------------|
-| **SaaS / App** | Inter | - |
-| **Startup Moderna** | Plus Jakarta Sans | - |
-| **E-commerce Luxo** | Playfair Display | Inter |
-| **Blog / Editorial** | Instrument Serif | DM Sans |
-| **Romântico / Casamento** | Playfair Display | Inter |
-| **Tech / Dev Tools** | Space Grotesk | JetBrains Mono |
-| **Fintech** | DM Sans | - |
-| **Saúde / Wellness** | Outfit | - |
-| **Criativo / Agência** | Syne | DM Sans |
-| **Minimalista** | Inter | - |
-| **Friendly / Fun** | Bricolage Grotesque | - |
+---
 
-## Como Implementar
+#### Outfit
+- **Vibe:** Contemporânea, versátil, arredondada
+- **Sentimento:** Acolhedora, moderna, equilibrada
+- **Quando usar:** Saúde, wellness, apps de lifestyle, produtos inclusivos
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Outfit)
+- **Pesos recomendados:** 400, 500, 600, 700
 
-### Rails (com Google Fonts)
+---
 
-```erb
-<%# app/views/layouts/application.html.erb %>
-<head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
+#### Poppins
+- **Vibe:** Geométrica, friendly, popular
+- **Sentimento:** Acessível, clara, universal
+- **Quando usar:** Apps mobile, produtos mass market, educação
+- **Marcas similares:** Duolingo (vibe)
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Poppins)
+- **Pesos recomendados:** 400, 500, 600, 700
+
+---
+
+#### Manrope
+- **Vibe:** Clean, moderna, legível
+- **Sentimento:** Profissional, contemporânea, clara
+- **Quando usar:** Corporativo moderno, SaaS B2B, produtos enterprise
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Manrope)
+- **Pesos recomendados:** 400, 500, 600, 700
+
+---
+
+#### Work Sans
+- **Vibe:** Humanista, editorial, versátil
+- **Sentimento:** Séria mas acessível, profissional
+- **Quando usar:** Mídia, editorial, corporativo, government
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Work+Sans)
+- **Pesos recomendados:** 400, 500, 600, 700
+
+---
+
+#### Bricolage Grotesque
+- **Vibe:** Quirky, character, única
+- **Sentimento:** Criativa, divertida, memorável
+- **Quando usar:** Marcas criativas, agências, produtos com personalidade
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Bricolage+Grotesque)
+- **Pesos recomendados:** 400, 600, 700
+
+---
+
+#### Satoshi (similar: General Sans)
+- **Vibe:** Trendy, design-forward, premium
+- **Sentimento:** Sofisticada, atual, desejável
+- **Quando usar:** Agências de design, produtos de moda, portfolios
+- **Link:** [Fontshare](https://www.fontshare.com/fonts/satoshi) (grátis)
+- **Pesos recomendados:** 400, 500, 700
+
+---
+
+### SERIF
+
+---
+
+#### Playfair Display
+- **Vibe:** Elegante, luxuosa, clássica
+- **Sentimento:** Romântica, sofisticada, tradicional com twist
+- **Quando usar:** Casamentos, moda, luxo, editorial elegante, restaurantes finos
+- **Marcas similares:** Revistas de moda, marcas de luxo
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Playfair+Display)
+- **Pesos recomendados:** 400, 500, 600, 700
+
+---
+
+#### Instrument Serif
+- **Vibe:** Editorial moderna, intelectual
+- **Sentimento:** Refinada, contemporânea, cultural
+- **Quando usar:** Blogs premium, revistas online, produtos culturais
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Instrument+Serif)
+- **Pesos recomendados:** 400
+
+---
+
+#### Fraunces
+- **Vibe:** Warm, quirky, amigável
+- **Sentimento:** Acolhedora, autêntica, com personalidade
+- **Quando usar:** Food & beverage, marcas artesanais, produtos orgânicos
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Fraunces)
+- **Pesos recomendados:** 400, 500, 700
+
+---
+
+#### Source Serif Pro
+- **Vibe:** Clássica, legível, profissional
+- **Sentimento:** Confiável, séria, acadêmica
+- **Quando usar:** Publicações longas, documentos, jornalismo, livros
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Source+Serif+Pro)
+- **Pesos recomendados:** 400, 600, 700
+
+---
+
+#### Libre Baskerville
+- **Vibe:** Tradicional, literária, atemporal
+- **Sentimento:** Clássica, confiável, estabelecida
+- **Quando usar:** Advocacia, academia, instituições tradicionais
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Libre+Baskerville)
+- **Pesos recomendados:** 400, 700
+
+---
+
+#### Lora
+- **Vibe:** Contemporânea-clássica, balanced
+- **Sentimento:** Elegante mas acessível, storytelling
+- **Quando usar:** Blogs, narrativas, biografias, conteúdo pessoal
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Lora)
+- **Pesos recomendados:** 400, 500, 600, 700
+
+---
+
+#### DM Serif Display
+- **Vibe:** Bold, impactante, editorial
+- **Sentimento:** Forte, confiante, statement
+- **Quando usar:** Headlines de impacto, magazines, campanhas
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/DM+Serif+Display)
+- **Pesos recomendados:** 400
+
+---
+
+### DISPLAY (Headlines)
+
+---
+
+#### Syne
+- **Vibe:** Bold, artística, experimental
+- **Sentimento:** Criativa, ousada, avant-garde
+- **Quando usar:** Agências criativas, arte, música, cultura
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Syne)
+- **Pesos recomendados:** 400, 500, 600, 700, 800
+
+---
+
+#### Unbounded
+- **Vibe:** Futurista, arredondada, fun
+- **Sentimento:** Playful, moderna, tech-friendly
+- **Quando usar:** Games, apps divertidos, tech consumer, kids
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Unbounded)
+- **Pesos recomendados:** 400, 500, 700, 900
+
+---
+
+#### Climate Crisis
+- **Vibe:** Variável, ativista, impactante
+- **Sentimento:** Urgente, ambiental, consciente
+- **Quando usar:** Causas ambientais, ONGs, projetos sociais
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Climate+Crisis)
+- **Pesos:** Variable
+
+---
+
+#### Bebas Neue
+- **Vibe:** Condensada, impactante, bold
+- **Sentimento:** Forte, direta, esportiva
+- **Quando usar:** Esportes, fitness, headlines de impacto
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Bebas+Neue)
+- **Pesos recomendados:** 400
+
+---
+
+### MONOSPACE
+
+---
+
+#### JetBrains Mono
+- **Vibe:** Developer, técnica, legível
+- **Sentimento:** Profissional, código, precisa
+- **Quando usar:** Code blocks, dev tools, terminais, documentação técnica
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/JetBrains+Mono)
+- **Pesos recomendados:** 400, 500, 700
+
+---
+
+#### Fira Code
+- **Vibe:** Developer, ligatures, moderna
+- **Sentimento:** Coding elegante, developer-friendly
+- **Quando usar:** IDEs, code snippets, produtos para devs
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Fira+Code)
+- **Pesos recomendados:** 400, 500, 700
+
+---
+
+#### Space Mono
+- **Vibe:** Retro-futurista, quirky
+- **Sentimento:** Tech vintage, artística
+- **Quando usar:** Projetos criativos tech, retro-modern
+- **Link:** [Google Fonts](https://fonts.google.com/specimen/Space+Mono)
+- **Pesos recomendados:** 400, 700
+
+---
+
+## 🎯 GUIA RÁPIDO POR CONTEXTO
+
+| Contexto | Fonte Principal | Fonte Display | Vibe |
+|----------|-----------------|---------------|------|
+| **SaaS / B2B** | Inter | - | Profissional |
+| **Startup Consumer** | Plus Jakarta Sans | - | Friendly |
+| **Fintech** | DM Sans | - | Premium |
+| **Tech / AI** | Space Grotesk | - | Futurista |
+| **E-commerce Luxo** | DM Sans | Playfair Display | Sofisticado |
+| **Casamento / Romântico** | Inter | Playfair Display | Elegante |
+| **Blog / Editorial** | Source Serif Pro | Instrument Serif | Intelectual |
+| **Agência Criativa** | DM Sans | Syne | Ousado |
+| **Saúde / Wellness** | Outfit | - | Acolhedor |
+| **Food & Beverage** | Work Sans | Fraunces | Artesanal |
+| **Esportes / Fitness** | Manrope | Bebas Neue | Energético |
+| **Kids / Games** | Poppins | Unbounded | Fun |
+| **Advocacia / Tradicional** | Work Sans | Libre Baskerville | Sério |
+| **Dev Tools** | Inter | - | + JetBrains Mono |
+| **Moda** | DM Sans | Playfair Display | Chic |
+
+---
+
+## 💡 DICAS DE IMPLEMENTAÇÃO
+
+### Google Fonts (recomendado)
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 ```
 
-### Tailwind CSS v4
-
+### Tailwind v4
 ```css
-/* app/assets/tailwind/application.css */
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 ```
 
-### Tailwind CSS v3
-
-```js
-// tailwind.config.js
-module.exports = {
-  theme: {
-    fontFamily: {
-      sans: ['Inter', 'ui-sans-serif', 'system-ui'],
-      display: ['Playfair Display', 'serif'],
-    },
-  },
-}
-```
-
-### CSS Puro
-
+### CSS Variables
 ```css
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Playfair Display', Georgia, serif;
 }
-
-body {
-  font-family: var(--font-sans);
-}
-
-h1, h2, h3 {
-  font-family: var(--font-display);
-}
 ```
-
-## Pairings Clássicos
-
-| Display | Body | Vibe |
-|---------|------|------|
-| Playfair Display | Inter | Elegante + Moderno |
-| Syne | DM Sans | Bold + Clean |
-| Instrument Serif | Plus Jakarta Sans | Editorial + Friendly |
-| Space Grotesk | Inter | Tech + Readable |
-| Fraunces | Outfit | Warm + Contemporary |
-
-## Checklist de Projeto
-
-Ao iniciar um projeto:
-
-- [ ] Definir contexto/vibe do projeto
-- [ ] Escolher fonte principal (body)
-- [ ] Escolher fonte display (headlines) - opcional
-- [ ] Adicionar ao `<head>` com preconnect
-- [ ] Configurar no Tailwind ou CSS
-- [ ] Definir pesos necessários (400, 500, 600, 700)
-- [ ] Testar em mobile
-
-## Performance Tips
-
-1. **Preconnect** sempre:
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-```
-
-2. **Limitar pesos** - só o necessário (não carregar 9 pesos)
-
-3. **display=swap** - texto visível enquanto carrega
-
-4. **Subset** se possível - só caracteres latinos
-
-## Fontes Premium (Pagas) - Alternativas Free
-
-| Premium | Alternativa Gratuita |
-|---------|---------------------|
-| Graphik | Inter |
-| GT Walsheim | Plus Jakarta Sans |
-| Tiempos | Instrument Serif |
-| Söhne | DM Sans |
-| Apercu | Space Grotesk |
 
 ---
 
-*Fonte: Curadoria baseada em Typewolf, Google Fonts e tendências 2024-2026*
+## 🎨 PAIRINGS CLÁSSICOS
+
+| Display | Body | Vibe Resultante |
+|---------|------|-----------------|
+| Playfair Display | Inter | Elegante + Moderno |
+| Playfair Display | DM Sans | Luxo + Clean |
+| Syne | DM Sans | Criativo + Sofisticado |
+| Instrument Serif | Plus Jakarta Sans | Editorial + Friendly |
+| Fraunces | Outfit | Warm + Contemporâneo |
+| DM Serif Display | Manrope | Bold + Profissional |
+| Bebas Neue | Work Sans | Impacto + Legível |
+
+---
+
+## ⚡ PERFORMANCE
+
+1. **Sempre usar preconnect**
+2. **Limitar pesos** (máx 4 por fonte)
+3. **display=swap** sempre
+4. **Subset** se possível (latin)
+
+---
+
+## 📋 CHECKLIST DE PROJETO
+
+- [ ] Definir contexto/vibe do projeto
+- [ ] Escolher fonte principal (body)
+- [ ] Escolher fonte display (opcional)
+- [ ] Definir pesos necessários
+- [ ] Implementar com preconnect
+- [ ] Testar em mobile
+- [ ] Verificar loading performance
+
+---
+
+*Catálogo curado por Pip + Matheus. Fontes: Google Fonts, Fontshare, Typewolf.*
