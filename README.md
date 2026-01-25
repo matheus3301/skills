@@ -13,6 +13,7 @@ Skills are folders of instructions, scripts, and resources that agents load dyna
 | [frontend-design](./frontend-design) | Production-grade frontend interfaces with distinctive aesthetics | Anthropic |
 | [dev-browser](./dev-browser) | Browser automation with persistent page state (Playwright) | SawyerHood |
 | [terraform](./terraform) | Terraform/OpenTofu modules, testing, CI/CD, security | Anton Babenko |
+| [product-discovery](./product-discovery) | Discovery de produto com perguntas estruturadas antes de gerar PRD | Pip + Matheus |
 
 ## Usage
 
