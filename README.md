@@ -27,11 +27,13 @@ Skills are folders of instructions, scripts, and resources that agents load dyna
 | [stripe-best-practices](./stripe-best-practices) | Stripe integration patterns | Stripe |
 | [terraform](./terraform) | Terraform/OpenTofu modules, testing, CI/CD | Anton Babenko |
 
-### 📋 Product & Process
+### 📋 Product & Process (Startup-in-a-Box)
 
 | Skill | Description | Source |
 |-------|-------------|--------|
+| [startup-orchestrator](./startup-orchestrator) | **Master skill** - Orquestra todo o fluxo de produto | Pip + Matheus |
 | [product-discovery](./product-discovery) | Discovery conversation before PRD generation | Pip + Matheus |
+| [tech-lead](./tech-lead) | Stack, arquitetura e seleção de skills | Pip + Matheus |
 | [internal-comms](./internal-comms) | Internal company communications | Anthropic |
 
 ### 📈 Marketing (by Corey Haines)
