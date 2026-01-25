@@ -12,6 +12,7 @@ Skills are folders of instructions, scripts, and resources that agents load dyna
 
 | Skill | Description | Source |
 |-------|-------------|--------|
+| [typography](./typography) | **Must-have!** Curated fonts - never use Arial/Times | Pip + Typewolf |
 | [frontend-design](./frontend-design) | Production-grade interfaces with distinctive aesthetics | Anthropic |
 | [theme-factory](./theme-factory) | Apply professional themes to artifacts | Anthropic |
 | [react-best-practices](./react-best-practices) | React/Next.js best practices | Vercel |
@@ -92,7 +93,7 @@ Skills are automatically available. Reference in `startup-orchestrator` for proj
 
 | Project Type | Required Skills |
 |--------------|-----------------|
-| **Any project** | `context7`, `frontend-design` |
+| **Any project** | `context7`, `frontend-design`, `typography` |
 | **Rails** | + `dhh-rails-style`, `postgres-best-practices` |
 | **React/Next.js** | + `react-best-practices` |
 | **With payments** | + `stripe-best-practices` |
