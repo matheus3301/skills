@@ -21,6 +21,8 @@ Skills are folders of instructions, scripts, and resources that agents load dyna
 
 | Skill | Description | Source |
 |-------|-------------|--------|
+| [context7](./context7) | **Must-have!** Up-to-date docs for any library via API | Context7 |
+| [dhh-rails-style](./dhh-rails-style) | 37signals/DHH Rails conventions - REST, Hotwire, fat models | EveryInc/Marc Köhlbrugge |
 | [dev-browser](./dev-browser) | Browser automation with Playwright | SawyerHood |
 | [postgres-best-practices](./postgres-best-practices) | PostgreSQL/Supabase best practices | Supabase |
 | [find-bugs](./find-bugs) | Bug detection with Sentry integration | Sentry |
@@ -64,6 +66,12 @@ Skills are folders of instructions, scripts, and resources that agents load dyna
 | [signup-flow-cro](./signup-flow-cro) | Signup flow optimization |
 | [social-content](./social-content) | Social media content |
 
+### 🎬 Media
+
+| Skill | Description | Source |
+|-------|-------------|--------|
+| [youtube-transcript](./youtube-transcript) | Fetch YouTube video transcripts | Community |
+
 ## Usage
 
 ### With Claude Code
@@ -71,10 +79,24 @@ Skills are folders of instructions, scripts, and resources that agents load dyna
 git clone https://github.com/matheus3301/skills.git ~/.skills
 ```
 
-### With Clawdbot
+Then copy skills to your project:
 ```bash
-git clone https://github.com/matheus3301/skills.git ~/clawd/skills-collection
+cp -r ~/.skills/frontend-design .claude/skills/
+cp -r ~/.skills/context7 .claude/skills/
 ```
+
+### With Clawdbot
+Skills are automatically available. Reference in `startup-orchestrator` for project setup.
+
+## Must-Have Skills for Projects
+
+| Project Type | Required Skills |
+|--------------|-----------------|
+| **Any project** | `context7`, `frontend-design` |
+| **Rails** | + `dhh-rails-style`, `postgres-best-practices` |
+| **React/Next.js** | + `react-best-practices` |
+| **With payments** | + `stripe-best-practices` |
+| **Landing pages** | + `copywriting`, `page-cro` |
 
 ## Contributing
 
