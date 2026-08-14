@@ -1,17 +1,19 @@
 ---
 name: deploy-with-coolify
-description: Deploy and migrate GitHub applications to Matheus's VPS through Coolify using its MCP and REST API. Use for creating Coolify projects or applications, preparing repositories for VPS deployment, enforcing Dockerfile-only builds, selecting the matheus3301 GitHub App, provisioning isolated application databases on the shared PostgreSQL resource, deploying or redeploying resources, configuring domains and health checks, monitoring rollouts, and diagnosing failed Coolify deployments.
+description: Deploy and migrate GitHub applications to Matheus's VPS through Coolify using its MCP, REST API, and scoped SSH operations. Use for creating Coolify projects or applications, preparing repositories for VPS deployment, enforcing Dockerfile-only builds, selecting the matheus3301 GitHub App, provisioning isolated databases or Redis access on shared resources, injecting runtime secrets, configuring domains and Cloudflare Access, operating the shared pgAdmin and RedisInsight tools, monitoring rollouts, and diagnosing failed deployments or origin TLS errors.
 ---
 
 # Deploy with Coolify
 
-Deploy applications through a repeatable, health-gated workflow. Prefer Coolify MCP for discovery, status, logs, lifecycle actions, and deployment monitoring. Use the REST API for creation or updates not exposed by MCP.
+Deploy applications through a repeatable, health-gated workflow. This infrastructure is Coolify on a single VPS, not Kubernetes. Prefer Coolify MCP for discovery, status, logs, lifecycle actions, and deployment monitoring. Use the REST API for creation or updates not exposed by MCP and SSH only for the documented container-local operations.
 
 ## Load references
 
 - Read `references/deployment-policy.md` before modifying a repository or choosing a Docker runtime.
 - Read `references/coolify-operations.md` before creating, migrating, or updating a Coolify resource through the API.
 - Read `references/shared-data-services.md` whenever an application needs PostgreSQL or Redis.
+- Read `references/shared-admin-tools.md` when operating pgAdmin, RedisInsight, their domains, or their persistent volumes.
+- Read `references/cloudflare-access.md` when adding an Access-protected hostname, diagnosing TLS error 526, or validating origin certificates.
 - Read `references/vps-ssh.md` before using SSH, Docker commands on the VPS, or a container-local administrative client such as `psql` or `redis-cli`.
 - Use `scripts/coolify-api` for authenticated API calls when it is available. Never print its token.
 
@@ -21,6 +23,8 @@ Deploy applications through a repeatable, health-gated workflow. Prefer Coolify 
    - Resolve the repository, branch, desired project name, domain, service port, health endpoint, and required environment keys.
    - Treat `matheus3301` as the required GitHub owner/installation unless the user explicitly overrides it.
    - Inspect the repository and existing Coolify resources before mutating either.
+   - Confirm Coolify MCP can read the current team/infrastructure, `COOLIFY_API_KEY` is present before API work, and SSH batch access works before any SSH-dependent operation.
+   - Search by project, application, domain, and repository before creation. Reuse an exact match; never create a duplicate merely because a UUID is unknown.
 
 2. Verify current documentation.
    - Invoke the `find-docs` skill and use Context7 for current Coolify API fields and endpoints before create/update calls.
@@ -36,7 +40,7 @@ Deploy applications through a repeatable, health-gated workflow. Prefer Coolify 
    - Confirm the saved resource reports `source_type: App\\Models\\GithubApp` or that a push triggers an authenticated GitHub webhook deployment.
 
 4. Enforce the Dockerfile gate.
-   - Require a repository Dockerfile. Never deploy with Nixpacks, static, or Docker Compose unless the user explicitly overrides this policy.
+   - Require a repository Dockerfile. Never deploy a GitHub application with Nixpacks, a static build pack, or Docker Compose. Custom Compose is reserved for explicitly managed third-party service stacks such as the shared administration tools.
    - Determine the actual start command, port, build artifacts, native dependencies, persistence needs, and health route from source.
    - Create or improve the Dockerfile according to `references/deployment-policy.md`.
    - Add a `.dockerignore` that excludes development-only and sensitive material without excluding runtime inputs.
@@ -61,8 +65,10 @@ Deploy applications through a repeatable, health-gated workflow. Prefer Coolify 
    - Create the application with the correct GitHub App UUID, `build_pack: dockerfile`, repository/branch, Dockerfile path, exposed port, domain, auto-deploy, and an explicit health check.
    - Use `127.0.0.1`, not `localhost`, for an IPv4 container health-check host unless the application listens on IPv6.
    - Never send environment values through MCP. Use an approved secret-setting surface and avoid exposing values in logs or command output.
+   - Use `PATCH /api/v1/applications/{uuid}/envs/bulk` for runtime environment values not exposed by MCP. Send the request through `scripts/coolify-api`, mark secrets shown-once where supported, and never log the request body.
    - When PostgreSQL is needed, use the shared PostgreSQL resource and provision one dedicated database plus one dedicated login role according to `references/shared-data-services.md`; do not create another PostgreSQL container by default.
    - When Redis is needed, use the shared Redis resource with a dedicated ACL user and key namespace; do not treat Redis logical database numbers as security isolation.
+   - Use Coolify's predefined network and current internal connection metadata for shared resources. Never publish PostgreSQL or Redis ports and never hard-code a container name, UUID, or internal hostname.
 
 8. Deploy and gate the rollout.
    - Let the GitHub webhook deploy after a push when configured; otherwise deploy through MCP or the API.
@@ -74,6 +80,7 @@ Deploy applications through a repeatable, health-gated workflow. Prefer Coolify 
    - Confirm application status, deployment commit, health endpoint, homepage/API behavior, TLS route, build pack, Dockerfile path, and GitHub App source.
    - Report the live URL, project/application names, commit, test results, image size change, deployment result, and rollback state.
    - Do not claim success from a queued deployment; require a finished deployment plus an external check.
+   - If the hostname is protected by Cloudflare Access, verify both the unauthenticated Access redirect and the TLS-valid origin path described in `references/cloudflare-access.md`.
 
 ## Safety rules
 

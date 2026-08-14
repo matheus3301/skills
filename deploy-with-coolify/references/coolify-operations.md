@@ -32,6 +32,8 @@ Use the REST API when MCP lacks:
 - application configuration updates;
 - other documented create/update operations.
 
+Use SSH only after reading `vps-ssh.md`, and only when MCP/API cannot perform the container-local operation.
+
 ## API sequence
 
 Verify exact schemas with current official documentation before writes. Common v4 endpoints include:
@@ -43,6 +45,10 @@ Verify exact schemas with current official documentation before writes. Common v
 - `POST /api/v1/applications/private-github-app`
 - `GET /api/v1/applications/{application_uuid}`
 - `PATCH /api/v1/applications/{application_uuid}`
+- `PATCH /api/v1/applications/{application_uuid}/envs`
+- `PATCH /api/v1/applications/{application_uuid}/envs/bulk`
+- `POST /api/v1/services`
+- `PATCH /api/v1/services/{service_uuid}`
 
 A GitHub-App Dockerfile create request normally needs:
 
@@ -82,6 +88,29 @@ Do not select a GitHub App by its generated display name. List repositories for 
 - a pushed commit creates a deployment with `is_webhook: true` and the expected commit SHA.
 
 Public API serializers may omit or null `github_app_uuid` even when the polymorphic source relationship is correctly saved. Use the source relationship and webhook behavior as evidence.
+
+## Runtime secrets and shared networking
+
+Set application secrets only after the application UUID exists. Prefer the bulk environment endpoint with a request shaped like:
+
+```json
+{
+  "data": [
+    {
+      "key": "DATABASE_URL",
+      "value": "secret-value",
+      "is_preview": false,
+      "is_literal": true,
+      "is_multiline": false,
+      "is_shown_once": true
+    }
+  ]
+}
+```
+
+Build this JSON in memory and pipe it directly into `scripts/coolify-api`; never echo it or pass it as a command-line argument. Treat `is_shown_once` as UI-display behavior, not encryption. Keep database and Redis credentials runtime-only unless the build genuinely requires them.
+
+Normal applications on the same Coolify destination use the predefined `coolify` network. Custom service stacks must set `connect_to_docker_network: true` to reach resources in other stacks. Retrieve the current internal hostname/URL from Coolify at runtime because generated names may change after recreation.
 
 ## Health and cutover
 

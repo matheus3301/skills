@@ -4,6 +4,7 @@
 
 - Deploy from a GitHub App installation that can access the exact repository.
 - Require a repository Dockerfile and a lockfile-based deterministic install.
+- Set Coolify `build_pack` to `dockerfile`. Do not fall back to Nixpacks, a static build pack, or Docker Compose for GitHub applications.
 - Use a multi-stage build when it excludes build tools, installers, caches, or development dependencies from runtime.
 - Use a current minimal official runtime compatible with the application and Coolify health probes.
 - Run as a dedicated non-root user with stable UID/GID where practical.

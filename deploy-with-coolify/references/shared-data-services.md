@@ -9,6 +9,8 @@ Use the private managed resources in Coolify project `shared` unless the user ex
 
 Discover resource UUIDs by project and name every time. Never hard-code UUIDs, admin credentials, internal hostnames, or generated passwords in this skill.
 
+Keep both resources private. Applications must connect through Coolify's predefined network using connection metadata discovered from the live resource. Do not open PostgreSQL port 5432 or Redis port 6379 publicly for application access.
+
 ## PostgreSQL provisioning
 
 ### 1. Establish identifiers
@@ -99,4 +101,25 @@ For real deployments, report identifiers, status, and isolation results without 
 
 ## Redis provisioning
 
-Do not use numbered Redis databases as a security boundary. Provision a dedicated ACL user and enforce a unique key pattern such as `<slug>:*`, along with only the command categories the application needs. Store the dedicated Redis URL/password as a runtime-only Coolify secret. If the current Coolify/MCP/API surfaces cannot safely administer ACLs, stop and request an approved Redis CLI execution surface rather than sharing the admin credential.
+Do not use numbered Redis databases as a security boundary.
+
+1. Derive the validated application slug and use ACL username `<slug>_app` with key pattern `<slug>:*`.
+2. Resolve `shared-redis` through MCP and discover its running container through `vps-ssh.md`.
+3. Check whether the ACL user already exists. Reuse it and its stored credential when provisioning is retried; do not silently rotate it.
+4. Generate a cryptographically secure password of at least 32 random bytes.
+5. Create the ACL user as enabled, require that password, restrict keys to `<slug>:*`, allow only the connection/read/write/pub-sub commands the application needs, and explicitly deny administrative or destructive commands such as `ACL`, `CONFIG`, `FLUSHALL`, `FLUSHDB`, `SHUTDOWN`, and persistence controls.
+6. Store the dedicated Redis URL/password in the target application's Coolify runtime environment. Never give the application the default/admin Redis credential.
+7. Verify authentication, allowed namespaced reads/writes, denial outside the namespace, and denial of administrative commands.
+
+Execute Redis administration inside the validated Redis container without placing the admin password in local arguments or output. If no safe CLI surface is available, stop rather than sharing the admin credential.
+
+## Application integration order
+
+Provision shared data before the first production deployment, then inject runtime variables and deploy:
+
+1. create or resolve the Coolify application;
+2. create/reuse its PostgreSQL database/role and Redis ACL user as required;
+3. discover current private connection coordinates;
+4. set `DATABASE_URL`, `REDIS_URL`, or framework-specific variables through the Coolify API;
+5. deploy/redeploy the application;
+6. verify connectivity from the running application and retain no admin credential in application configuration.
