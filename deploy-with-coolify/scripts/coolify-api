@@ -1,0 +1,55 @@
+#!/bin/sh
+set -eu
+
+usage() {
+  echo "Usage: coolify-api METHOD /api/v1/PATH [BODY_FROM_STDIN]" >&2
+  echo "Requires COOLIFY_API_KEY; COOLIFY_URL defaults to https://coolify.mmonteiro.dev" >&2
+  exit 2
+}
+
+[ "$#" -eq 2 ] || usage
+[ -n "${COOLIFY_API_KEY:-}" ] || {
+  echo "COOLIFY_API_KEY is not set" >&2
+  exit 2
+}
+
+request_method=$1
+request_path=$2
+coolify_base_url=${COOLIFY_URL:-https://coolify.mmonteiro.dev}
+
+case "$request_method" in
+  GET|POST|PUT|PATCH|DELETE) ;;
+  *) usage ;;
+esac
+
+case "$request_path" in
+  /api/v1/*) ;;
+  *)
+    echo "Path must begin with /api/v1/" >&2
+    exit 2
+    ;;
+esac
+
+case "$coolify_base_url" in
+  https://*) ;;
+  *)
+    echo "COOLIFY_URL must use https://" >&2
+    exit 2
+    ;;
+esac
+
+if [ "$request_method" = GET ]; then
+  exec curl --silent --show-error --fail-with-body \
+    --connect-timeout 10 --max-time 60 \
+    --request GET \
+    --header "Authorization: Bearer $COOLIFY_API_KEY" \
+    "${coolify_base_url%/}${request_path}"
+fi
+
+exec curl --silent --show-error --fail-with-body \
+  --connect-timeout 10 --max-time 60 \
+  --request "$request_method" \
+  --header "Authorization: Bearer $COOLIFY_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data-binary @- \
+  "${coolify_base_url%/}${request_path}"

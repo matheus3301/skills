@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy with Coolify"
+  short_description: "Deploy secure Docker apps through Coolify"
+  default_prompt: "Use $deploy-with-coolify to deploy this repository to my VPS through Coolify."
