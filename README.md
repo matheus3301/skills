@@ -30,6 +30,7 @@ Skills are folders of instructions, scripts, and resources that agents load dyna
 | [stripe-best-practices](./stripe-best-practices) | Stripe integration patterns | Stripe |
 | [terraform](./terraform) | Terraform/OpenTofu modules, testing, CI/CD | Anton Babenko |
 | [deploy-with-coolify](./deploy-with-coolify) | Deploy Dockerfile-based GitHub applications to Matheus's VPS through Coolify | Matheus |
+| [omp-orchestration](./omp-orchestration) | Launch and supervise persistent Oh My Pi workers from Codex | Matheus |
 
 ### 📋 Product & Process (Startup-in-a-Box)
 
