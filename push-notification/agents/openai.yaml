@@ -1,0 +1,10 @@
+interface:
+  display_name: "Push Notification"
+  short_description: "Send iPhone notifications through Bark MCP"
+  default_prompt: "Use $push-notification to send a short Markdown update that opens this Codex chat on my iPhone."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "bark"
+      description: "Configured Bark MCP for iPhone push notifications"
+      transport: "streamable_http"

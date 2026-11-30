@@ -31,6 +31,7 @@ Skills are folders of instructions, scripts, and resources that agents load dyna
 | [terraform](./terraform) | Terraform/OpenTofu modules, testing, CI/CD | Anton Babenko |
 | [deploy-with-coolify](./deploy-with-coolify) | Deploy Dockerfile-based GitHub applications to Matheus's VPS through Coolify | Matheus |
 | [omp-orchestration](./omp-orchestration) | Launch and supervise persistent Oh My Pi workers from Codex | Matheus |
+| [push-notification](./push-notification) | Send concise iPhone updates with Bark, useful images, and a link back to Codex | Matheus |
 
 ### 📋 Product & Process (Startup-in-a-Box)
 
